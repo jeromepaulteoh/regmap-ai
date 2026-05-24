@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Page & cards — warm Intelly cream + white slabs */
+  --bg: #f2eae0;
+  --bg-elevated: #ffffff;
+  --bg-card: #fbf7f1;
+
+  /* Sidebar (intentionally dark — mirrors Intelly's dark rail) */
+  --sidebar: #1a1a1a;
+  --sidebar-elevated: #242424;
+  --sidebar-text: #fafafa;
+  --sidebar-text-muted: #a1a1aa;
+  --sidebar-active: rgba(244, 196, 213, 0.92);
+  --sidebar-active-text: #1a1a1a;
+
+  /* Borders — very faint on cream */
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  /* Text */
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+
+  /* Semantic accents — toned for light surfaces */
+  --ai-blue: #4338ca;
+  --ai-blue-soft: rgba(67, 56, 202, 0.1);
+  --map-amber: #c2410c;
+  --map-amber-soft: rgba(194, 65, 12, 0.1);
+  --approved-green: #047857;
+  --approved-green-soft: rgba(4, 120, 87, 0.1);
+  --risk-red: #be123c;
+  --risk-red-soft: rgba(190, 18, 60, 0.1);
+  --neutral-grey: #64748b;
+  --neutral-grey-soft: rgba(15, 23, 42, 0.06);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-card: var(--bg-card);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-elevated: var(--sidebar-elevated);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-text-muted: var(--sidebar-text-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-text: var(--sidebar-active-text);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+  --color-ai-blue: var(--ai-blue);
+  --color-ai-blue-soft: var(--ai-blue-soft);
+  --color-map-amber: var(--map-amber);
+  --color-map-amber-soft: var(--map-amber-soft);
+  --color-approved-green: var(--approved-green);
+  --color-approved-green-soft: var(--approved-green-soft);
+  --color-risk-red: var(--risk-red);
+  --color-risk-red-soft: var(--risk-red-soft);
+  --color-neutral-grey: var(--neutral-grey);
+  --color-neutral-grey-soft: var(--neutral-grey-soft);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-plex-serif);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(67, 56, 202, 0.18);
+  color: var(--text);
+}
+
+/* Scrollbars — subtle on cream */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.1);
+  border-radius: 6px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.22);
+}
+
+/* Citation flash */
+@keyframes citation-flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(67, 56, 202, 0);
+    background-color: rgba(67, 56, 202, 0);
+  }
+  20% {
+    box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.35);
+    background-color: rgba(67, 56, 202, 0.12);
+  }
+  60% {
+    box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.2);
+    background-color: rgba(67, 56, 202, 0.08);
+  }
+}
+.citation-flash {
+  animation: citation-flash 1400ms ease-out;
+  border-radius: 4px;
+}
+
+/* Pipeline pulse */
+@keyframes pipeline-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.pipeline-pulse {
+  animation: pipeline-pulse 1.6s ease-in-out infinite;
+}
+
+/* Shimmer for in-flight stages */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(67, 56, 202, 0.08) 0%,
+    rgba(67, 56, 202, 0.32) 50%,
+    rgba(67, 56, 202, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* Subtle node pulse for graph */
+@keyframes node-pulse {
+  0%,
+  100% {
+    r: var(--r-base);
+  }
+  50% {
+    r: calc(var(--r-base) + 2);
+  }
+}
+
+.legal-prose {
+  font-family: var(--font-plex-serif), "Times New Roman", serif;
+  color: #1f2937;
+  line-height: 1.7;
+}
+.legal-prose p {
+  margin: 0 0 0.85rem 0;
+  text-align: justify;
+}
+.legal-prose h1,
+.legal-prose h2,
+.legal-prose h3 {
+  font-weight: 600;
+  color: #0f172a;
 }
